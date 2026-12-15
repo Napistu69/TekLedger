@@ -35,10 +35,15 @@ touched). Full list: [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 
-**Windows:** download the `TekLedger` folder (a zip) from the
-[Releases page](https://github.com/Napistu69/TekLedger/releases) once a release is published, unzip it anywhere, and
-double-click **`TekLedger.exe`** inside. There is no installer. Keep the folder together: the other files in it are the
-parts TekLedger is built on. **`LICENSE`** and **`NOTICE`** sit right beside `TekLedger.exe`.
+**Windows, two ways** (on the [Releases page](https://github.com/Napistu69/TekLedger/releases), from the next release on):
+- **Installer (recommended):** `TekLedger-<version>-win64-setup.exe`. Installs for you only, no admin rights needed. A newer
+  version installs over the old one in the same place, so your Start-menu and desktop shortcuts keep working.
+- **Portable:** `TekLedger-<version>-win64-portable.zip`. Unzip it anywhere and double-click **`TekLedger.exe`** in the `TekLedger`
+  folder. Keep the folder together.
+- **`SHA256SUMS.txt`** lists the checksum of both files, so you can check a download is complete and unchanged.
+
+(0.3.0 and earlier shipped only as `TekLedger-<version>-win64.zip`.) The other files in the folder are the parts
+TekLedger is built on. **`LICENSE`** and **`NOTICE`** sit right beside `TekLedger.exe`.
 
 The exe is not code-signed, so Windows SmartScreen may say "unknown publisher". Choose *More info*, then *Run anyway*.
 
@@ -139,7 +144,8 @@ windows and 28 pt text at 200% on every page. PDF content tests use `pdftotext` 
 
 **Build the Windows folder:** double-click `build_windows.bat` (or run `build_windows.ps1 -RunTests`). It builds under
 `%USERPROFILE%\TekTribeTools\build-ledger`, writes nothing back into the source folder, and refuses to run from or into
-`C:\TekTribe` or a Proton Drive folder. The finished app runs a self-check (`TekLedger.exe --diagnose out.json`).
+`C:\TekTribe` or a Proton Drive folder. The finished app runs a self-check (`TekLedger.exe --diagnose out.json`), then `build-ledger\release` gets the installer,
+the portable zip and `SHA256SUMS.txt` (the installer needs Inno Setup 6 or 7; add `-SkipInstaller` for the zip only).
 
 `tools/make_shots.py` renders the screenshots in `docs/shots/` from invented sample data. `tools/make_icon.py` exports
 the icon PNGs and `.ico` from `assets/icon.svg`.
