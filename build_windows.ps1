@@ -1,5 +1,6 @@
 <#
-  Build TekLedger.exe natively on Windows with PyInstaller.
+  Build TekLedger.exe natively on Windows with PyInstaller, then the installer, portable zip and SHA256SUMS.txt.
+  The installer needs Inno Setup 6 (free, open source); -SkipInstaller makes only the zip.
 
   Usage (from the folder holding this script):
     powershell -ExecutionPolicy Bypass -File .\build_windows.ps1
@@ -14,7 +15,8 @@
 param(
   [string]$BuildRoot = (Join-Path $env:USERPROFILE "TekTribeTools\build-ledger"),
   [string]$Python = "py",
-  [switch]$RunTests
+  [switch]$RunTests,
+  [switch]$SkipInstaller
 )
 $ErrorActionPreference = "Stop"
 $Src = $PSScriptRoot
@@ -38,7 +40,7 @@ $Dist = Join-Path $BuildRoot "dist"
 New-Item -ItemType Directory -Force -Path $BuildRoot | Out-Null
 if (Test-Path $Work) { Remove-Item -Recurse -Force $Work }   # only our own copy under BuildRoot
 New-Item -ItemType Directory -Force -Path $Work | Out-Null
-foreach ($item in @("app.py", "tekledger", "assets", "docs", "tests", "tools", "tekledger.spec",
+foreach ($item in @("app.py", "tekledger", "assets", "docs", "tests", "tools", "tekledger.spec", "packaging",
                     "requirements.txt", "requirements-build.txt",
                     "LICENSE", "NOTICE", "CHANGELOG.md", "README.md", "build_windows.ps1", ".github")) {
   Copy-Item -Recurse -Force (Join-Path $Src $item) $Work
@@ -82,19 +84,15 @@ if (Test-Path $Diag) { Remove-Item -Force $Diag }
 Start-Process -FilePath $Exe -ArgumentList @("--diagnose", "`"$Diag`"") -Wait   # windowed exe: wait for it
 if (-not (Test-Path $Diag)) { throw "TekLedger.exe --diagnose wrote nothing" }
 
-# The release zip: the whole TekLedger folder (LICENSE and NOTICE beside TekLedger.exe), plus its SHA-256.
+# The release set: Windows Installer, portable zip (the whole TekLedger folder) and SHA256SUMS.txt, in <BuildRoot>\release.
 $Version = (& $Py -c "import sys; sys.path.insert(0, r'$Work'); from tekledger import APP_VERSION; print(APP_VERSION)").Trim()
-$Zip = Join-Path $Dist "TekLedger-$Version-win64.zip"
-if (Test-Path $Zip) { Remove-Item -Force $Zip }
-Compress-Archive -Path $AppDir -DestinationPath $Zip
-$zipHash = (Get-FileHash -Algorithm SHA256 $Zip).Hash.ToLower()
-"$zipHash  TekLedger-$Version-win64.zip" | Out-File -Encoding ascii -NoNewline "$Zip.sha256"
+$Release = Join-Path $BuildRoot "release"
+& (Join-Path $Work "packaging\make_release.ps1") -AppDir $AppDir -Version $Version -OutDir $Release -SkipInstaller:$SkipInstaller
 
 $hash = (Get-FileHash -Algorithm SHA256 $Exe).Hash
 $size = "{0:N1} MB" -f ((Get-Item $Exe).Length / 1MB)
 Write-Host ""
 Write-Host "Built: $Exe ($size)" -ForegroundColor Cyan
 Write-Host "SHA-256: $hash"
-Write-Host "Zip:   $Zip" -ForegroundColor Cyan
-Write-Host "SHA-256: $zipHash"
+Write-Host "Release files: $Release" -ForegroundColor Cyan
 Get-Content $Diag

@@ -43,17 +43,17 @@ def test_split_title_is_gold_tek_and_ember_ledger(make_window):
     assert title.parts() == ("Tek", "Ledger")
     assert (title.first_role, title.second_role) == ("action", "danger")
     t = manager().theme
-    assert (t.action.upper(), t.danger.upper()) == ("#D9A441", "#E5573B")     # TekTribe Ember
+    assert (t.action.upper(), t.danger.upper()) == ("#D9A441", "#E5573B")     # Ember
     assert "#d9a441" in title.text().lower() and "#e5573b" in title.text().lower()
     win.navigate("about")
     about = win.pages["about"].title
     assert about.parts() == ("Tek", "Ledger") and (about.first_role, about.second_role) == ("action", "danger")
 
 
-def test_default_theme_is_tektribe_ember(make_window):
+def test_default_theme_is_ember(make_window):
     from tekledger.gui.theme import DEFAULT_THEME, manager
     make_window()
-    assert DEFAULT_THEME == "tektribe" and manager().theme.label.startswith("TekTribe")
+    assert DEFAULT_THEME == "ember" and manager().theme.label == "Ember"
 
 
 def test_welcome_lists_recent_ledgers_and_opens_one(make_window, ledger):
@@ -411,7 +411,7 @@ def test_about_links_and_details(make_window, ledger):
         about.gh.click()
         about.ov.click()
     assert opened == [URL_GITHUB, URL_OVERSEER]
-    assert "Napistu69/TekTribe-Ledger" in " ".join(texts(about))
+    assert "Napistu69/TekLedger" in " ".join(texts(about))
     assert "Formerly TekTribe Ledger" in " ".join(texts(about))
     assert ledger in about.info["ledger"].text().replace("\u200b", "")
     win.copy_about_details()

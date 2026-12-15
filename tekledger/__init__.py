@@ -1,7 +1,7 @@
 """TekLedger: free, offline bookkeeping, invoices and community tabs for small shops.
 
-Formerly "TekTribe Ledger" (0.2.0) and, before that, "TekTribe Tomes" (0.1.0). The GitHub repository keeps the
-TekTribe-Ledger name for now, so old links keep working. No telemetry, no accounts. The only network code in the
+Formerly "TekTribe Ledger" (0.2.0) and, before that, "TekTribe Tomes" (0.1.0). The GitHub repository is now
+Napistu69/TekLedger (the old TekTribe-Ledger address redirects there). No telemetry, no accounts. The only network code in the
 whole app lives in updates.py and runs only when you ask for an update check (or switch the start-up check on).
 """
 
@@ -11,7 +11,7 @@ APP_VERSION = "0.3.0"          # single source of truth: the exe resource and th
 APP_USER_MODEL_ID = "TekTribe.TekLedger"     # Windows taskbar identity
 APP_COPYRIGHT = "Copyright (c) 2026 TekTribe / Napištu"
 APP_LICENSE = "MIT"
-GITHUB_REPO = "Napistu69/TekTribe-Ledger"
+GITHUB_REPO = "Napistu69/TekLedger"
 URL_GITHUB = f"https://github.com/{GITHUB_REPO}"
 URL_RELEASES = f"{URL_GITHUB}/releases"
 URL_OVERSEER = "https://overseer.ae"

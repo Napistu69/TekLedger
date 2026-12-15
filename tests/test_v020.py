@@ -66,7 +66,7 @@ def test_product_name_links_and_package():
     assert APP_NAME == "TekLedger"
     assert APP_FORMER_NAME == "TekTribe Ledger"
     assert tekledger.APP_VERSION == "0.3.0"
-    assert URL_GITHUB == "https://github.com/Napistu69/TekTribe-Ledger"    # the repo keeps its name: old links work
+    assert URL_GITHUB == "https://github.com/Napistu69/TekLedger"
     assert URL_OVERSEER == "https://overseer.ae"
     for old in ("tektribe_tomes", "tektribe_ledger"):
         assert importlib.util.find_spec(old) is None
@@ -216,7 +216,7 @@ def test_the_look_is_handed_over_once(cfg_env, tmp_path):
     assert hand_over_legacy_look(str(folder))
     data = json.loads((folder / "appearance.json").read_text(encoding="utf-8"))
     assert (data["font_size"], data["ui_scale"]) == (16, 150)
-    assert data["theme"] == "tektribe"                                   # the theme starts on TekTribe Ember
+    assert data["theme"] == "ember"                                      # the theme starts on Ember
     assert not hand_over_legacy_look(str(folder))                         # only the first time
 
 

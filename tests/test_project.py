@@ -70,7 +70,7 @@ def test_only_the_update_check_can_go_online(py):
 
 
 def test_update_check_only_talks_to_our_github():
-    assert updates.URL_LATEST_API.startswith("https://api.github.com/repos/Napistu69/TekTribe-Ledger/")
+    assert updates.URL_LATEST_API.startswith("https://api.github.com/repos/Napistu69/TekLedger/")
     assert updates.is_newer("v0.3.0", "0.2.0")
     assert not updates.is_newer("v0.3.0", "0.3.0")
     assert not updates.is_newer("0.3.0-rc1", "0.3.0")
@@ -93,7 +93,7 @@ def test_licence_notice_readme_changelog():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert f"Version **{APP_VERSION}**" in readme
     for promise in ("Export Everything", "never locked", "no card fees", "off", ".tekledger", "TekTribe Ledger",
-                    "Napistu69/TekTribe-Ledger", "LICENSE", "NOTICE", "TekLedger.exe"):
+                    "Napistu69/TekLedger", "LICENSE", "NOTICE", "TekLedger.exe"):
         assert promise in readme, promise
     assert f"## [{APP_VERSION}] - 2026-12-11" in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
 

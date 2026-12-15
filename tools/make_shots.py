@@ -2,7 +2,7 @@
 
     python tools/make_shots.py
 
-Developer tool only. Uses the real window, so the pictures are what the app looks like (TekTribe Ember theme).
+Developer tool only. Uses the real window, so the pictures are what the app looks like (Ember theme).
 Set QT_QPA_FONTDIR on Windows if the fonts look odd; on Linux the box's own fonts are used.
 """
 import os
@@ -51,7 +51,7 @@ def main() -> None:
     books.close()
     OUT.mkdir(parents=True, exist_ok=True)
     for name, page, w, h, font, scale, section in SHOTS:
-        set_manager(ThemeManager(Appearance(theme="tektribe", font_size=font, ui_scale=scale), tmp / f"{name}.json"))
+        set_manager(ThemeManager(Appearance(theme="ember", font_size=font, ui_scale=scale), tmp / f"{name}.json"))
         win = TekLedgerWindow(Settings(shop_name="Corner Market", payment_note="No card fees here."), interactive=False,
                               startup_checks=False, autoload=False)
         win.resize(w, h)

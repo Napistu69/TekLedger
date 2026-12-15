@@ -2,7 +2,7 @@
 
 The look (theme, font, text size, screen scale, custom colours) lives in appearance.json and is handled by the
 glass kit. TekTribe Ledger 0.2 kept font, text size and scale here; legacy_look() hands those over once (see
-gui/app.py). Its old colour themes are not carried over: TekLedger starts on TekTribe Ember."""
+gui/app.py). Its old colour themes are not carried over: TekLedger starts on Ember."""
 from __future__ import annotations
 
 import os

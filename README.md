@@ -29,14 +29,14 @@ Version **0.3.0**. MIT licensed. Free for anyone, for good.
 A new look, the same books. TekLedger uses the TekTribe glass look (warm dark "Ember" by default, with other themes and
 your own colours in Settings), is crisp on 4K screens, and stays readable with big text: nothing overlaps or gets cut
 off, even at very large text sizes. Forms open inside the window instead of in separate pop-ups. The name changed from
-TekTribe Ledger to TekLedger; the GitHub project keeps its old name, **`Napistu69/TekTribe-Ledger`**, so old links still
+TekTribe Ledger to TekLedger; the GitHub project is now **`Napistu69/TekLedger`** (the old `TekTribe-Ledger` address redirects there), so old links still
 work. Your `.tekledger` files open just as before, and your old settings are copied over once (the old file is never
 touched). Full list: [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 
 **Windows:** download the `TekLedger` folder (a zip) from the
-[Releases page](https://github.com/Napistu69/TekTribe-Ledger/releases) once a release is published, unzip it anywhere, and
+[Releases page](https://github.com/Napistu69/TekLedger/releases) once a release is published, unzip it anywhere, and
 double-click **`TekLedger.exe`** inside. There is no installer. Keep the folder together: the other files in it are the
 parts TekLedger is built on. **`LICENSE`** and **`NOTICE`** sit right beside `TekLedger.exe`.
 
@@ -151,4 +151,4 @@ windows, ReportLab (BSD) makes the PDFs, Pillow (MIT-CMU) reads pictures, charse
 the DejaVu fonts (free licence) are embedded in the PDFs. TekLedger is written from scratch and contains no code or
 files from any other bookkeeping product.
 
-[GitHub](https://github.com/Napistu69/TekTribe-Ledger) · [overseer.ae](https://overseer.ae)
+[GitHub](https://github.com/Napistu69/TekLedger) · [overseer.ae](https://overseer.ae)

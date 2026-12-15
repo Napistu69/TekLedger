@@ -23,7 +23,7 @@ from ..savestate import PENDING, SAVED, SaveState
 from ..settings import Settings
 from . import settings_pages
 from .forms import NO_ONE, BillForm, ContactForm, ImportForm, InvoiceForm, MoneyForm, PaymentForm, StartingCashForm
-from .pages import (PAGES, TITLE_ROLES, AboutPage, BillsPage, HomePage, InvoicesPage, MoneyPage, PeoplePage,
+from .pages import (PAGES, title_roles, AboutPage, BillsPage, HomePage, InvoicesPage, MoneyPage, PeoplePage,
                     ReportsPage, StatusStrip, TabsPage, WelcomePage)
 from .parts import tone_colour
 from .theme.manager import manager
@@ -106,7 +106,7 @@ class TekLedgerWindow(GlassShell):
     def on_built(self):
         tb = getattr(self, "titlebar", None)
         if tb is not None and hasattr(tb.title, "first_role"):
-            tb.title.first_role, tb.title.second_role = TITLE_ROLES
+            tb.title.first_role, tb.title.second_role = title_roles()
             tb.title._refresh()
         welcome = WelcomePage(self)
         self.pages[WELCOME] = welcome
