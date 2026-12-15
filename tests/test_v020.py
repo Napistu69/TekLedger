@@ -65,7 +65,7 @@ def program_strings(pattern):
 def test_product_name_links_and_package():
     assert APP_NAME == "TekLedger"
     assert APP_FORMER_NAME == "TekTribe Ledger"
-    assert tekledger.APP_VERSION == "0.3.0"
+    assert tekledger.APP_VERSION == "0.4.0"
     assert URL_GITHUB == "https://github.com/Napistu69/TekLedger"
     assert URL_OVERSEER == "https://overseer.ae"
     for old in ("tektribe_tomes", "tektribe_ledger"):
