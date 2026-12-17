@@ -416,7 +416,7 @@ def test_about_links_and_details(make_window, ledger):
     assert ledger in about.info["ledger"].text().replace("\u200b", "")
     win.copy_about_details()
     from PySide6.QtGui import QGuiApplication
-    assert "TekLedger 0.4.0" in QGuiApplication.clipboard().text()
+    assert "TekLedger 0.4.1" in QGuiApplication.clipboard().text()
 
 
 def test_update_check_is_off_at_start(app, ledger, isolated_config):

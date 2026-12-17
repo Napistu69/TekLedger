@@ -650,8 +650,8 @@ class AboutPage(QWidget):
                             "nothing in return. No account, no cloud, no tracking, no paywall. Your ledger is one "
                             "file on this PC, and Export Everything gives you all of it as plain CSV at any time. "
                             "MIT licence.", "dim", wrap=True))
-        col.addWidget(label(f"Formerly {APP_FORMER_NAME}. The GitHub project keeps its old name ({GITHUB_REPO}) so "
-                            "old links keep working. Your .tekledger files open just as before.", "faint", wrap=True))
+        col.addWidget(label(f"Formerly {APP_FORMER_NAME}. The GitHub project is now {GITHUB_REPO}; "
+                            "links to the old name still lead there. Your .tekledger files open just as before.", "faint", wrap=True))
         v.addWidget(SideBySide(logo if logo.has_image() else AppMark(68, "grid"), col_holder, min_main=300, spacing=20))
         v.addSpacing(px(10))
         v.addWidget(label("THIS COMPUTER", "eyebrow", wrap=True))

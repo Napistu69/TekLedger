@@ -7,7 +7,7 @@ whole app lives in updates.py and runs only when you ask for an update check (or
 
 APP_NAME = "TekLedger"
 APP_FORMER_NAME = "TekTribe Ledger"
-APP_VERSION = "0.4.0"          # single source of truth: the exe resource and the build spec read this too
+APP_VERSION = "0.4.1"          # single source of truth: the exe resource and the build spec read this too
 APP_USER_MODEL_ID = "TekTribe.TekLedger"     # Windows taskbar identity
 APP_COPYRIGHT = "Copyright (c) 2026 TekTribe / Napištu"
 APP_LICENSE = "MIT"
