@@ -2,6 +2,9 @@
 
 All notable changes. Versions follow [semantic versioning](https://semver.org).
 
+## [0.4.2] - 2026-12-17
+- Status strip: a long message, such as "Opened" with a ledger deep in many folders, could wrap onto nine lines at the largest text size and squeeze the page above it to a thin strip. The message now takes at most three lines; folders in the middle of a long path become "…", and the whole message shows when you hover over it. (This was also why the Windows tests on GitHub failed for 0.4.0 and 0.4.1.)
+
 ## [0.4.1] - 2026-12-17
 - About: the note under the old name said the GitHub project keeps its old name, but it was renamed to Napistu69/TekLedger. It now says so; links to the old name still lead there.
 - README: the Installer and portable zip are on the Releases page now (it said "from the next release on").

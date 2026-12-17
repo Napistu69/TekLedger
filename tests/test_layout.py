@@ -254,6 +254,52 @@ def test_messages_fit_inside_the_window(make_window, ledger, width, height):
     assert inside(win, panel) and cut_short(panel) == [] and overlaps(panel) == []
 
 
+def very_deep_ledger(tmp_path, ledger) -> str:
+    """The sample ledger about 330 characters deep, whatever the temp folder is (Windows' is longer than Linux's)."""
+    import shutil
+    deep = tmp_path.joinpath(*[f"folder number {i:02d} with a long name" for i in range(9)]) / "Corner Market books"
+    deep.mkdir(parents=True)
+    dest = deep / "Corner Market and Community Pantry ledger 2026.tekledger"
+    shutil.copy(ledger, dest)
+    return str(dest)
+
+
+@pytest.mark.parametrize("width,height,font,scale", [(2100, 1400, FONT_MAX, SCALE_MAX), (2560, 1400, FONT_MAX, SCALE_MAX),
+                                                     (1400, 900, 10, 100), (900, 800, 10, 100)])
+def test_a_long_path_never_squeezes_the_page(make_window, ledger, tmp_path, width, height, font, scale):
+    """CI on Windows (Dec 15 and 17, 2026): "Opened <path>" at 28 pt/200% wrapped onto nine lines, the strip
+    needed 1231 px of a 1400 px window and the page above got 64 px. The status now takes at most
+    STATUS_LINES lines; a longer path loses folders in its middle, and the whole message is in the tooltip."""
+    from tekledger.gui.pages import STATUS_LINES
+    win = make_window(ledger, width=width, height=height, font_size=font, ui_scale=scale)
+    win.status("Everything is saved.")
+    pump(0.1)
+    roomy = win.stack.height()                                   # the page's height under a one-line message
+    path = very_deep_ledger(tmp_path, ledger)
+    assert win.open_books(path)
+    win.navigate("home")
+    pump(0.15)
+    s = win.strip
+    assert s.height() >= s.heightForWidth(s.width()), (s.height(), s.heightForWidth(s.width()))
+    assert s.status.height() >= s.status.heightForWidth(s.status.width())          # the shown text is not clipped
+    lines = QFontMetrics(s.status.font()).lineSpacing()
+    assert s.status.height() <= s.status.heightForWidth(1 << 20) + (STATUS_LINES - 1) * lines
+    assert win.stack.height() >= roomy - (STATUS_LINES - 1) * lines, f"the page got {win.stack.height()}px of {roomy}px"
+    shown = s.status.text().replace("\u200b", "")
+    assert win.status_msg == f"Opened {path}"
+    assert shown.startswith("Opened ") and shown.endswith("ledger 2026.tekledger")
+    assert (shown == win.status_msg) == (s.status.toolTip() == "")
+    if shown != win.status_msg:
+        assert "…" in shown and s.status.toolTip() == win.status_msg
+
+
+def test_a_short_status_is_shown_whole(make_window, ledger):
+    win = make_window(ledger, width=2100, height=1400, font_size=FONT_MAX, ui_scale=SCALE_MAX)
+    win.status("Everything is saved.")
+    pump(0.1)
+    assert win.strip.status.text() == "Everything is saved." and win.strip.status.toolTip() == ""
+
+
 def test_status_strip_really_shows_its_parts(make_window, ledger):
     """Regression: the strip's parts were once loose windows, so the strip looked empty (and nothing noticed)."""
     win = make_window(ledger, width=1400, height=900)

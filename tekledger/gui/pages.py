@@ -8,6 +8,7 @@ Pages hold no state of their own: refresh() repaints them from the window, becau
 from __future__ import annotations
 
 import os
+import re
 
 from PySide6.QtCore import QRect, QSize, Qt
 from PySide6.QtGui import QFontMetrics
@@ -702,6 +703,37 @@ class AboutPage(QWidget):
         self.info["display"].setText(w.display_summary())
 
 
+STATUS_LINES = 3      # the status line wraps onto at most this many lines; a longer message is shortened
+
+def fit_lines(text: str, fm: QFontMetrics, width: int, lines: int) -> str:
+    """The text as a wrapping label of this width shows it, shortened to take at most this many lines:
+    folders in the middle of a path become "…" first; anything still too long is cut in the middle."""
+    limit = lines * fm.lineSpacing()
+
+    def fits(t: str) -> bool:
+        return fm.boundingRect(QRect(0, 0, width, 1 << 20), int(Qt.TextWordWrap), breakable(t)).height() <= limit
+
+    if fits(text):
+        return text
+    parts = re.split(r"(?<=[\\/])", text)          # each piece ends with its separator (the last is the file name)
+    if len(parts) >= 4:
+        head, middle, tail = parts[0], parts[1:-2], parts[-2:]
+        sep = head[-1]
+        while middle:
+            middle.pop(len(middle) // 2)
+            half = len(middle) // 2
+            t = head + "".join(middle[:half]) + "…" + sep + "".join(middle[half:]) + "".join(tail)
+            if fits(t):
+                return t
+    room = width * lines
+    while room > 0:
+        t = fm.elidedText(text, Qt.ElideMiddle, room)
+        if fits(t):
+            return t
+        room -= max(1, width // 4)
+    return "…"
+
+
 # ---- status strip -----------------------------------------------------------------------------------------------
 class _StripLayout(QLayout):
     """Lays out the status strip: [ledger name | status | saved mark] on one line when there is room, otherwise
@@ -764,8 +796,10 @@ class _StripLayout(QLayout):
         if self.stacked(rect.width()):
             y = area.y()
             for w in shown:
-                h = w.heightForWidth(area.width()) if w.hasHeightForWidth() else w.sizeHint().height()
-                h = max(h, w.sizeHint().height() if not w.hasHeightForWidth() else h)
+                if w is status:
+                    h = self._status_height(area.width(), apply)
+                else:
+                    h = w.heightForWidth(area.width()) if w.hasHeightForWidth() else w.sizeHint().height()
                 if apply:
                     w.setGeometry(QRect(area.x(), y, area.width(), h))
                 y += h + gap
@@ -782,12 +816,22 @@ class _StripLayout(QLayout):
             right -= sw + gap
         if not status.isHidden():
             stw = max(px(40), right - x)
-            heights.append((status, QRect(x, area.y(), stw, status.heightForWidth(stw))))
+            heights.append((status, QRect(x, area.y(), stw, self._status_height(stw, apply))))
         tall = max(r.height() for _, r in heights)
         if apply:
             for w, r in heights:
                 w.setGeometry(QRect(r.x(), area.y() + (tall - r.height()) // 2, r.width(), r.height()))
         return tall + m.top() + m.bottom()
+
+    def _status_height(self, width: int, apply: bool) -> int:
+        """The status line's height at this width: never more than STATUS_LINES lines. When applying, a message
+        that would need more is shortened to fit (see StatusStrip.fit_status)."""
+        status = self.parts[1]
+        if apply:
+            self.parentWidget().fit_status(width)
+        one_line = status.heightForWidth(1 << 20)
+        cap = one_line + (STATUS_LINES - 1) * QFontMetrics(status.font()).lineSpacing()
+        return min(status.heightForWidth(width), cap)
 
 
 class StatusStrip(QWidget):
@@ -801,6 +845,7 @@ class StatusStrip(QWidget):
         self.ledger.setProperty("role", "caption")
         self.ledger.setAccessibleName("Open ledger")
         self.status = label("", "caption", wrap=True)
+        self._status_full, self._status_width = "", None
         self.status.setAccessibleName("Status")
         self.save = label("", "caption", wrap=True)
         self.save.setAccessibleName("Saved indicator")
@@ -818,8 +863,26 @@ class StatusStrip(QWidget):
 
     def set_status(self, text: str):
         """Shown so long paths can wrap at each folder (the plain text stays in win.status_msg)."""
+        self._status_full = text
+        self._status_width = None
         self.status.setText(breakable(text))
+        self.status.setToolTip("")
         self.box.invalidate()
+
+    def fit_status(self, width: int):
+        """Show the message whole when it fits in STATUS_LINES lines at this width. Otherwise folders in the
+        middle of its path become "…" (the start and the last folder and file name stay), and the whole
+        message is in the tooltip. A long path at big text can then never squeeze the page above to nothing."""
+        if self._status_width == width:
+            return
+        self._status_width = width
+        full = self._status_full
+        room = max(1, width - (self.status.width() - self.status.contentsRect().width()))
+        fitted = fit_lines(full, QFontMetrics(self.status.font()), room, STATUS_LINES)
+        shown = breakable(fitted)
+        if self.status.text() != shown:
+            self.status.setText(shown)
+        self.status.setToolTip(full if fitted != full else "")
 
     def set_save(self, text: str):
         self.save.setText(text)

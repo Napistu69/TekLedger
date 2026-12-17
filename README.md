@@ -7,7 +7,7 @@
 A free Windows app for **keeping the books of a small shop**: money in, money out, customers' tabs, invoices, bills
 and simple reports. Written for shopkeepers, not accountants, so it speaks plain words.
 
-Version **0.4.1**. MIT licensed. Free for anyone, for good.
+Version **0.4.2**. MIT licensed. Free for anyone, for good.
 
 - **No account, no subscription, no paywall.** Every feature is in the free download, and stays there.
 - **Your ledger is one file on your PC** (a `.tekledger` file). You choose where it lives. Copy it, back it up, keep several.
