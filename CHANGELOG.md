@@ -2,6 +2,10 @@
 
 All notable changes. Versions follow [semantic versioning](https://semver.org).
 
+## [0.4.3] - 2026-12-24
+- Settings → Appearance: clicking a built-in theme preset now clears saved custom colour overrides so the chosen theme takes effect immediately.
+- CI: upgraded GitHub Actions workflow steps off deprecated Node.js 20 majors.
+
 ## [0.4.2] - 2026-12-17
 - Status strip: a long message, such as "Opened" with a ledger deep in many folders, could wrap onto nine lines at the largest text size and squeeze the page above it to a thin strip. The message now takes at most three lines; folders in the middle of a long path become "…", and the whole message shows when you hover over it. (This was also why the Windows tests on GitHub failed for 0.4.0 and 0.4.1.)
 
